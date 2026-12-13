@@ -1,0 +1,42 @@
+# Packaging for Windows and macOS. Only the built app goes into the package: no sources,
+# tests, .env, databases or source maps.
+appId: com.hephaestus.app
+productName: Hephaestus
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/node_modules/better-sqlite3/deps/**'
+  - '!**/node_modules/better-sqlite3/src/**'
+  - '!**/node_modules/zod/src/**'
+  - '!**/node_modules/**/*.{ts,mts,cts,md}'
+
+# Native addons cannot be loaded from inside the asar archive.
+asarUnpack:
+  - '**/*.node'
+
+# better-sqlite3 ships a prebuilt Node-API binary that loads in Electron as-is.
+npmRebuild: false
+
+# Electron fuses (security checklist #19), flipped in the packaged binary.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+
+# Do not add `files` under win/mac: a platform `files` list replaces the allow-list above
+# instead of extending it, and the whole project folder ends up in the package.
+# tests/security/package.test.ts checks the built package for exactly that.
+win:
+  target: nsis
+mac:
+  target: dmg
+  category: public.app-category.productivity

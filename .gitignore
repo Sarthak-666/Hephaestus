@@ -1,0 +1,17 @@
+node_modules/
+out/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+# Local data and secrets must never be committed.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bin
+*.pem
+*.key
