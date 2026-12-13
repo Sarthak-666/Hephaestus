@@ -1,5 +1,5 @@
 # Hephaestus
-# Hephaestus
+
 
 A desktop app for Windows and macOS that turns your Google Calendar and Gmail into one daily plan, with an AI chat that can read and edit that plan.
 
@@ -14,7 +14,7 @@ A desktop app for Windows and macOS that turns your Google Calendar and Gmail in
 
 There is no backend server, and data is stored on your machine.
 
-![Architecture](docs/architecture.png)
+
 
 - **Renderer** (React): UI only, with no access to Node, tokens or keys
 - **Preload:** a small typed API between the UI and the main process
